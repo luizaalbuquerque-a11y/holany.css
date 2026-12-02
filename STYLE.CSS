@@ -1,0 +1,242 @@
+:root {
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    padding: 30px 15px;
+}
+
+.container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 720px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+header h2 {
+    font-size: 1.4rem;
+    color: var(--text-main);
+}
+
+#nome {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+#nome:focus {
+    border-color: var(--primary);
+}
+
+/* Cards de Resumo */
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card-resumo {
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.card-resumo span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.card-resumo strong {
+    font-size: 1.15rem;
+}
+
+.positivo { color: var(--success); }
+.negativo { color: var(--danger); }
+
+/* Formulário */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.form-grid input, .form-grid select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.form-grid input:focus, .form-grid select:focus {
+    border-color: var(--primary);
+}
+
+.btn-add {
+    grid-column: span 2;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-add:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Controles e Filtros */
+.controles-tabela {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.filtros, .acoes-extra {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-filtro, .btn-secundario, .btn-perigo {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text-main);
+    transition: all 0.15s;
+}
+
+.btn-filtro:hover, .btn-secundario:hover {
+    background: #f3f4f6;
+}
+
+.btn-filtro.ativo {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+.btn-perigo {
+    color: var(--danger);
+    border-color: #fecaca;
+}
+
+.btn-perigo:hover {
+    background: #fee2e2;
+}
+
+/* Tabela */
+.tabela-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    background-color: #f9fafb;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    padding: 12px;
+    border-bottom: 2px solid var(--border);
+}
+
+.col-acao {
+    width: 40px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+}
+
+.data-celula {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.btn-remover {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.btn-remover:hover {
+    background-color: #fee2e2;
+    color: var(--danger);
+}
+
+.msg-vazia {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 25px 0;
+    font-size: 0.95rem;
+    display: none;
+}
+
+@media (max-width: 550px) {
+    .resumo { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .btn-add { grid-column: span 1; }
+}

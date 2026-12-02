@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle Financeiro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h2 id="titulo-usuario">Controle Financeiro</h2>
+        <input type="text" id="nome" placeholder="Seu nome...">
+    </header>
+
+    <div class="resumo">
+        <div class="card-resumo">
+            <span>Ganhos</span>
+            <strong id="ganhos" class="positivo">R$ 0,00</strong>
+        </div>
+        <div class="card-resumo">
+            <span>Gastos</span>
+            <strong id="gastos" class="negativo">R$ 0,00</strong>
+        </div>
+        <div class="card-resumo">
+            <span>Saldo Atual</span>
+            <strong id="saldo">R$ 0,00</strong>
+        </div>
+    </div>
+
+    <form class="form-grid" id="formulario">
+        <select id="tipo">
+            <option value="gasto">Gasto (-)</option>
+            <option value="ganho">Ganho (+)</option>
+        </select>
+        <input type="text" id="item" placeholder="Item (ex: Mercado, Salário)" required>
+        
+        <input type="text" id="descricao" placeholder="Descrição opcional">
+        <input type="number" id="valor" placeholder="Valor (R$)" step="0.01" min="0.01" required>
+
+        <button type="submit" class="btn-add">+ Adicionar Lançamento</button>
+    </form>
+
+    <div class="controles-tabela">
+        <div class="filtros">
+            <button type="button" class="btn-filtro ativo" data-filtro="todos">Todos</button>
+            <button type="button" class="btn-filtro" data-filtro="ganho">Ganhos</button>
+            <button type="button" class="btn-filtro" data-filtro="gasto">Gastos</button>
+        </div>
+        <div class="acoes-extra">
+            <button type="button" id="btn-exportar" class="btn-secundario" title="Baixar planilha">Exportar CSV</button>
+            <button type="button" id="btn-limpar" class="btn-perigo" title="Apagar todos os registros">Limpar Tudo</button>
+        </div>
+    </div>
+
+    <div class="tabela-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Item</th>
+                    <th>Descrição</th>
+                    <th>Valor</th>
+                    <th class="col-acao"></th>
+                </tr>
+            </thead>
+            <tbody id="tabela"></tbody>
+        </table>
+        <p id="msg-vazia" class="msg-vazia">Nenhum lançamento encontrado.</p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
